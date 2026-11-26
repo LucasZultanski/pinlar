@@ -2,7 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F8F8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pinlar">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23171717%22/%3E%3Cg%20transform%3D%22translate%286%205%29%20scale%28.81%29%22%3E%3Cpath%20fill%3D%22%23F8F8F8%22%20d%3D%22M32%204C20.4%204%2011%2013.4%2011%2025c0%2015.8%2021%2035%2021%2035s21-19.2%2021-35C53%2013.4%2043.6%204%2032%204Z%22/%3E%3Cpath%20fill%3D%22%2316884A%22%20d%3D%22M32%2015L20%2025.5V38h8.5v-8h7v8H44V25.5Z%22/%3E%3C/g%3E%3C/svg%3E">
 <title>Pinlar Joinville</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -346,6 +350,65 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   .grade2,.grade3{grid-template-columns:1fr}
   .prev-card{grid-template-columns:1fr}
 }
+
+/* ---------- celular (navegação inferior, folha de lista, toques) ---------- */
+.puxador{display:none}
+@media (max-width:820px){
+  html,body{height:100%;overscroll-behavior:none}
+  .app{height:100vh;height:100dvh;box-sizing:border-box;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .topo{flex-wrap:nowrap;gap:8px;padding:8px 12px;padding-top:max(8px, env(safe-area-inset-top))}
+  .marca{font-size:20px}
+  .conta{margin-left:auto}
+  .rotas{position:fixed;left:0;right:0;bottom:0;z-index:60;order:0;width:auto;flex:none;justify-content:space-around;gap:0;
+    background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.07);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .rotas a{flex:1 1 0;min-width:60px;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;border-radius:12px;font-size:11.5px;line-height:1.1;text-align:center;-webkit-tap-highlight-color:transparent}
+  .rotas a svg{width:22px;height:22px}
+  .rotas a span{display:none}
+  .rotas a::after{content:attr(data-curto)}
+  /* mapa: lista em folha que sobe e desce */
+  #t-mapa{--sh:44%}
+  #t-mapa.folha-min{--sh:132px}
+  #t-mapa.folha-max{--sh:calc(100% - 62px)}
+  .lado{height:var(--sh);transition:height .3s ease;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+  .puxador{display:flex;align-items:center;justify-content:center;width:100%;border:0;background:none;padding:10px 0 4px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;flex:none}
+  .puxador::before{content:"";width:44px;height:5px;border-radius:99px;background:#CCCCCC}
+  .lado-topo{padding:2px 14px 10px;gap:10px}
+  .lado-topo h1{font-size:19px}
+  .cont{padding:8px 16px 2px}
+  .lista{padding:4px 8px 16px}
+  .card{grid-template-columns:104px 1fr;gap:10px}
+  .camadas{padding:5px 6px;gap:5px}
+  .camadas button{font-size:13px;padding:7px 10px 7px 8px}
+  .legenda{bottom:calc(var(--sh) + 10px);transition:bottom .3s ease;padding:6px 12px;gap:10px;font-size:12px}
+  .legenda span:last-child{display:none}
+  .ctrl{bottom:calc(var(--sh) + 10px);transition:bottom .3s ease}
+  #t-mapa.folha-max .legenda,#t-mapa.folha-max .ctrl{opacity:0;pointer-events:none}
+  /* detalhe do imóvel */
+  .det-c{padding:16px 16px 20px;gap:16px}
+  .det-c h2{font-size:22px}
+  .det-pe{padding:10px 12px;gap:6px}
+  .det-pe .btn{padding:12px 8px;font-size:14px;gap:6px;min-width:0}
+  .det-pe .btn svg{width:16px;height:16px}
+  /* páginas */
+  .pagina{padding:18px 14px 28px;gap:16px}
+  .cab h1{font-size:26px}
+  .bloco{padding:16px;border-radius:16px}
+  .kpis{gap:10px}
+  .kpi b{font-size:24px}
+  .pagina>*,.duas>*,.grade2>*,.grade3>*{min-width:0}
+  .grafico{overflow:hidden}
+  .tab-wrap table.t th,.tab-wrap table.t td{white-space:nowrap}
+  .grafico svg{max-width:100%}
+  .bloco h2{font-size:19px}
+  /* campos com 16px para o iPhone não dar zoom ao tocar */
+  .campo input,.campo select,.campo textarea,.sel select{font-size:16px}
+  .btn{min-height:44px}
+  .modal{align-items:flex-end;padding:0}
+  .caixa{max-width:none;border-radius:22px 22px 0 0;max-height:92dvh;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom));max-width:calc(100% - 24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.75,.2,1),opacity .2s}
+  .toast.vis{opacity:1;pointer-events:auto}
+}
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
@@ -354,12 +417,12 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   <header class="topo">
     <a class="marca" href="#mapa"><i><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#F8F8F8" d="M32 4C20.4 4 11 13.4 11 25c0 15.8 21 35 21 35s21-19.2 21-35C53 13.4 43.6 4 32 4Z"/><path fill="#16884A" d="M32 15L20 25.5V38h8.5v-8h7v8H44V25.5Z"/></svg></i><span>Pinlar<small>Imóveis à venda em Joinville</small></span></a>
     <nav class="rotas" aria-label="Telas do sistema">
-      <a href="#mapa" data-rota="mapa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-7.6 7-12a7 7 0 0 0-14 0c0 4.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Imóveis no mapa</span></a>
-      <a href="#simulador" data-rota="simulador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span>Simulador</span></a>
-      <a href="#mercado" data-rota="mercado"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Mercado de Joinville</span></a>
-      <a href="#anunciar" data-rota="anunciar" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Anunciar imóvel</span></a>
-      <a href="#minha-area" data-rota="minha-area" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Minha área</span></a>
-      <a href="#admin" data-rota="admin" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Administração</span></a>
+      <a href="#mapa" data-rota="mapa" data-curto="Mapa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-7.6 7-12a7 7 0 0 0-14 0c0 4.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Imóveis no mapa</span></a>
+      <a href="#simulador" data-rota="simulador" data-curto="Simulador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span>Simulador</span></a>
+      <a href="#mercado" data-rota="mercado" data-curto="Mercado"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Mercado de Joinville</span></a>
+      <a href="#anunciar" data-rota="anunciar" data-curto="Anunciar" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Anunciar imóvel</span></a>
+      <a href="#minha-area" data-rota="minha-area" data-curto="Minha área" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Minha área</span></a>
+      <a href="#admin" data-rota="admin" data-curto="Admin" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Administração</span></a>
     </nav>
     <div class="conta" id="conta"></div>
   </header>
@@ -907,7 +970,7 @@ const mapa=$('#mapa'), mundo=$('#mundo'), camada=$('#camada'), tMapa=$('#t-mapa'
 let T={x:0,y:0,k:1}, mapaPronto=false;
 const aplica=()=>{ mundo.style.transform=`translate(${T.x}px,${T.y}px) scale(${T.k})`; mundo.style.setProperty('--inv',(1/T.k).toFixed(4)); mundo.classList.toggle('longe',T.k<.8); mundo.classList.toggle('medio',T.k>=.8&&T.k<1.3); };
 const lim=k=>Math.min(4,Math.max(.12,k));
-function area(){ const r=mapa.getBoundingClientRect(), mob=innerWidth<=820; const L=mob?0:432, R=(!mob&&S.sel)?476:0, B=mob?r.height*.5:0, Tp=mob?56:64; return {x:L,y:Tp,w:r.width-L-R,h:r.height-Tp-B}; }
+function area(){ const r=mapa.getBoundingClientRect(), mob=innerWidth<=820; const L=mob?0:432, R=(!mob&&S.sel)?476:0, B=mob?(document.querySelector('#t-mapa .lado').getBoundingClientRect().height||r.height*.44):0, Tp=mob?56:64; return {x:L,y:Tp,w:r.width-L-R,h:r.height-Tp-B}; }
 function voa(x,y,k,anim=true){ const a=area(); T.k=lim(k); T.x=a.x+a.w/2-x*T.k; T.y=a.y+a.h/2-y*T.k; mundo.classList.toggle('voando',!!anim); aplica(); if(anim) setTimeout(()=>mundo.classList.remove('voando'),720); }
 function enquadra(anim=true){ const a=area(); voa(930,1960,Math.min(a.w/760,a.h/1000),anim); }
 function cidade(anim=true){ const a=area(); voa(993,1580,Math.min(a.w/1986,a.h/3159)*.96,anim); }
@@ -1248,6 +1311,19 @@ addEventListener('resize',()=>{ if(rotaAtual!=='mapa') return; const p=S.sel&&im
 BAIRROS_MAPA.forEach(r=>{ const d=document.createElement('div'); d.className='rotulo'+(r.a<30000?' p':''); d.style.left=r.x+'px'; d.style.top=r.y+'px'; d.textContent=r.n; camada.appendChild(d); });
 opcoesBairro(); desenhaConta(); rota(true);
 
+
+/* ---------- folha da lista no celular ---------- */
+(function(){ const t=document.getElementById('t-mapa'), lado=t&&t.querySelector('.lado'); if(!lado) return;
+  const b=document.createElement('button'); b.type='button'; b.className='puxador'; b.setAttribute('aria-label','Mostrar mais ou menos da lista'); lado.prepend(b);
+  const est=['folha-min','','folha-max']; let i=1;
+  const set=n=>{ i=Math.max(0,Math.min(2,n)); t.classList.remove('folha-min','folha-max'); if(est[i]) t.classList.add(est[i]); b.setAttribute('aria-expanded',String(i===2)); };
+  b.addEventListener('click',()=>set(i===2?0:i+1));
+  let y0=null; const ini=e=>{ y0=e.touches[0].clientY; };
+  const fim=e=>{ if(y0===null) return; const dy=e.changedTouches[0].clientY-y0; y0=null; if(Math.abs(dy)>30) set(i+(dy<0?1:-1)); };
+  [b,lado.querySelector('.lado-topo h1')].forEach(el=>{ if(!el) return; el.addEventListener('touchstart',ini,{passive:true}); el.addEventListener('touchend',fim,{passive:true}); });
+  const mapa=document.getElementById('mapa');
+  if(mapa) mapa.addEventListener('pointerdown',()=>{ if(innerWidth<=820&&i===2) set(1); });
+})();
 </script>
 </body>
 </html>
