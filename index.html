@@ -351,6 +351,18 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   .prev-card{grid-template-columns:1fr}
 }
 
+
+/* ---------- fotos ---------- */
+.foto img,.gal .img img{width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
+.gal .img{width:100%;height:100%}
+.gal .credito{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 90px);background:rgba(23,23,23,.62);color:#fff;font-size:11px;line-height:1.3;padding:3px 9px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal .credito a{color:#fff}
+.perto-foto{width:56px;height:42px;border-radius:8px;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--c)}
+.creditos{font-size:12px;color:var(--muted);margin-top:10px}
+.creditos summary{cursor:pointer;font-weight:600}
+.creditos ul{margin:6px 0;padding-left:18px}
+.creditos a{color:inherit}
+.creditos p{margin:4px 0 0}
 /* ---------- celular (navegação inferior, folha de lista, toques) ---------- */
 .puxador{display:none}
 @media (max-width:820px){
@@ -462,7 +474,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
         <button id="z-menos" aria-label="Afastar">−</button>
         <button id="z-tudo" aria-label="Ver Joinville inteira" title="Ver Joinville inteira"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
-      <div class="aviso">Bairros: Prefeitura de Joinville · Vias: © OpenStreetMap · Imóveis e corretores fictícios</div>
+      <div class="aviso">Bairros: Prefeitura de Joinville · Vias: © OpenStreetMap · Imóveis e corretores fictícios · Fotos ilustrativas: Wikimedia Commons</div>
       <section class="det" id="det" aria-label="Detalhes do imóvel">
         <div class="det-rol" id="det-rol"><div class="gal" id="gal"></div><div class="det-c" id="det-c"></div></div>
         <div class="det-pe" id="det-pe"></div>
@@ -1009,24 +1021,45 @@ const tempo=d=>{ const m=d*M_PX; return m<=1500?minutos(d)+' min a pé':Math.rou
 const curto=p=>p.preco>=1e6?'R$ '+(p.preco/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':'R$ '+Math.round(p.preco/1000)+' mil';
 const ehFav=id=>{ const u=eu(); return !!u&&DB.favorito.some(f=>f.id_usuario===u.id_usuario&&f.id_imovel===id); };
 
+/* ---------- fotos reais (ilustrativas) dos imóveis e do entorno ---------- */
+const CC='Wikimedia Commons';
+const FOTOS={
+  APARTAMENTO:[
+    {f:'ap-torre.jpg',a:'Foto enviada pela equipe'},
+    {f:'ap-curitiba.jpg',a:'Mateusmatsuda · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Apartment_towers_Curitiba.jpg'},
+    {f:'ap-rio.jpg',a:'Wilfredor · CC0',u:'https://commons.wikimedia.org/wiki/File:Apartment_building_in_Rio_de_Janeiro,_Brazil.jpg'},
+    {f:'ap-sp.jpg',a:'Wilfredor · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Balconies_of_a_residential_block_in_central_Sao_Paulo.jpg'}],
+  CASA:[
+    {f:'casa-moderna.jpg',a:'Foto enviada pela equipe'},
+    {f:'casa-pomerode.jpg',a:'Marinelson Almeida · CC BY 2.0',u:'https://commons.wikimedia.org/wiki/File:Minha_casa_em_Pomerode_-_SC_(6612197295).jpg'},
+    {f:'casa-sobrado.jpg',a:'Almanaque Lusofonista · domínio público',u:'https://commons.wikimedia.org/wiki/File:Sobrado_Campo_Maior-PI.JPG'},
+    {f:'casa-joinville.jpg',a:'Eugenio Hansen, OFS · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Joinville_2014-12-24_0.JPG'}],
+  SALA_COMERCIAL:[
+    {f:'sala-centro.jpg',a:'Eugenio Hansen, OFS · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Ervilha_0.JPG'},
+    {f:'sala-getulio.jpg',a:'Ricardo Oliveira Teixeira · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Av._Get%C3%BAlio_Vargas,_871.jpg'},
+    {f:'sala-casarao.jpg',a:'Ricardo Oliveira Teixeira · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Abdon_batista_86_Joinville_SC.jpg'}],
+  TERRENO:[
+    {f:'terreno-lotes.jpg',a:'HVL · CC BY 4.0',u:'https://commons.wikimedia.org/wiki/File:Lotes_vagos_e_habita%C3%A7%C3%B5es_no_B._Alto_Giovannini,_Coronel_Fabriciano_MG.JPG'},
+    {f:'terreno-mato.jpg',a:'Autor no Wikimedia Commons · CC BY-SA 3.0',u:'https://commons.wikimedia.org/wiki/File:Terreno_baldio_com_Lixo.JPG'},
+    {f:'terreno-bairro.jpg',a:'jorge · CC BY 3.0',u:'https://commons.wikimedia.org/wiki/File:Bairro_nova_brasilia.jpg'}]
+};
+const FOTO_POI_NOME={
+  'Rodoviária Harold Nielson':{f:'poi-rodoviaria.jpg',a:'Rodrigomcjlle · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Rodovi%C3%A1ria_Harold_Nielson_01.jpg',real:1},
+  'Perini Business Park':{f:'poi-perini.jpg',a:'Cedulio Cezar Silva · CC BY 2.0',u:'https://commons.wikimedia.org/wiki/File:Perini_Business_Park_(41220120691).jpg',real:1},
+  'UFSC Joinville':{f:'poi-ufsc-joinville.jpg',a:'Sidehara · CC BY-SA 4.0 (projeto do campus)',u:'https://commons.wikimedia.org/wiki/File:Campus_joinville.jpg',real:1}
+};
+const FOTO_POI_CAT={
+  onibus:{f:'poi-rodoviaria.jpg',a:'Rodrigomcjlle · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Rodovi%C3%A1ria_Harold_Nielson_01.jpg'},
+  trabalho:{f:'poi-fabrica.jpg',a:'Natan Arndt · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:A_Erzinger_-_Nossa_F%C3%A1brica_01.jpg'},
+  saude:{f:'poi-saude.jpg',a:'Governo da Bahia · CC BY 2.0',u:'https://commons.wikimedia.org/wiki/File:Barra_do_Rocha_ganha_posto_de_Sa%C3%BAde_da_Fam%C3%ADlia_(3853719482).jpg'},
+  educacao:{f:'poi-universidade.jpg',a:'Airtonjordani · CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Pr%C3%A9dio_da_Reitoria_-_Universidade_Federal_de_Santa_Catarina_(UFSC).JPG'}
+};
+const fotoDe=(p,v=0)=>{ const l=FOTOS[p.tipo]||FOTOS.CASA; const id=+p.id_imovel||0; return l[(id+v)%l.length]; };
+const fotoPoi=o=>FOTO_POI_NOME[o.nome]||FOTO_POI_CAT[o.cat]||null;
+const creditoHTML=c=>c.u?`<a href="${c.u}" target="_blank" rel="noopener">${esc(c.a)}</a>`:esc(c.a);
 function foto(p,v=0){
-  const h=(p.id_imovel*47+v*28)%360, id='g'+p.id_imovel+'_'+v;
-  const ceu1=`hsl(${(h+190)%360} 55% ${v===2?82:88}%)`, ceu2=`hsl(${(h+200)%360} 45% 97%)`;
-  const c1=`hsl(${h} 26% 78%)`, c2=`hsl(${h} 24% 62%)`, c3=`hsl(${h} 26% 48%)`; let f='';
-  if(p.tipo==='APARTAMENTO'||p.tipo==='SALA_COMERCIAL'){
-    f+=`<rect x="70" y="44" width="72" height="160" fill="hsl(${(h+40)%360} 14% 86%)"/><rect x="132" y="22" width="112" height="182" fill="${c2}"/><rect x="132" y="22" width="112" height="10" fill="${c3}"/>`;
-    for(let yy=44;yy<190;yy+=26){ for(let xx=144;xx<236;xx+=30) f+=`<rect x="${xx}" y="${yy}" width="18" height="16" rx="2" fill="${(xx*3+yy+v*7)%5<2?'#F3F3F3':'#EDEDED'}"/>`; if(p.tipo==='APARTAMENTO') f+=`<rect x="138" y="${yy+17}" width="100" height="4" fill="${c3}"/>`; }
-    for(let yy=58;yy<190;yy+=22) f+=`<rect x="80" y="${yy}" width="52" height="10" fill="#fff" opacity=".7"/>`;
-    f+=`<rect x="176" y="176" width="24" height="28" fill="#BDBDBD"/>`;
-  } else if(p.tipo==='CASA'){
-    f+=`<path d="M58 118L150 54l92 64z" fill="${c3}"/><rect x="74" y="116" width="152" height="88" fill="${c1}"/><rect x="74" y="116" width="152" height="8" fill="${c2}"/>`;
-    f+=`<rect x="138" y="150" width="30" height="54" rx="2" fill="#BDBDBD"/><rect x="92" y="138" width="32" height="26" rx="2" fill="#F3F3F3"/><rect x="182" y="138" width="32" height="26" rx="2" fill="#F3F3F3"/>`;
-    f+=`<circle cx="268" cy="160" r="30" fill="hsl(110 30% 62%)"/><circle cx="252" cy="176" r="22" fill="hsl(110 28% 54%)"/><rect x="264" y="180" width="6" height="26" fill="#8A6A48"/>`;
-  } else {
-    f+=`<path d="M10 210L70 150H290L320 210Z" fill="hsl(85 34% 70%)"/><path d="M70 150L60 170M150 150l-6 60M230 150l4 60" stroke="hsl(85 28% 58%)" stroke-width="2"/>`;
-    f+=`<rect x="200" y="96" width="5" height="64" fill="#BDBDBD"/><rect x="146" y="96" width="78" height="40" rx="4" fill="#fff"/><rect x="156" y="108" width="58" height="6" rx="3" fill="#171717"/><rect x="156" y="120" width="38" height="6" rx="3" fill="#171717"/>`;
-  }
-  return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: ${TIPOS[p.tipo].toLowerCase()} em ${bairroNome(p.id_bairro)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ceu1}"/><stop offset="1" stop-color="${ceu2}"/></linearGradient></defs><rect width="320" height="240" fill="url(#${id})"/><circle cx="${270-v*90}" cy="48" r="20" fill="#fff" opacity=".9"/><path d="M0 180Q80 160 160 176T320 170V240H0Z" fill="hsl(${(h+90)%360} 22% 88%)"/><rect y="204" width="320" height="36" fill="hsl(${h} 10% 82%)"/>${f}<rect y="226" width="320" height="14" fill="hsl(${h} 8% 74%)"/></svg>`;
+  const c=fotoDe(p,v), nome=`${TIPOS[p.tipo]||'Imóvel'} em ${bairroNome(p.id_bairro)||'Joinville'}`;
+  return `<img src="fotos/${c.f}" alt="Foto ilustrativa: ${esc(nome)}" loading="lazy" decoding="async">`;
 }
 function metaHTML(p){ const m=[]; if(p.quartos) m.push(`<span>${ic('cama')}${p.quartos}</span>`); if(p.banheiros) m.push(`<span>${ic('banho')}${p.banheiros}</span>`); if(p.vagas) m.push(`<span>${ic('carro')}${p.vagas}</span>`); m.push(`<span>${ic('area')}${nfmt(p.area_m2)} m²</span>`); return m.join(''); }
 
@@ -1078,7 +1111,7 @@ function abreDet(p){
   const donoCorretor=u&&(u.id_usuario===p.id_corretor||u.perfil==='ADMINISTRADOR');
   $('#gal').innerHTML=`<div class="img">${foto(p,S.foto)}</div>
     <div class="topo-g"><button class="redondo" id="d-fechar" aria-label="Fechar">${ic('x')}</button><button class="redondo" id="d-fav" aria-pressed="${ehFav(p.id_imovel)}" aria-label="Favoritar">${ic('coracao')}</button></div>
-    <button class="redondo nav-g ant" id="g-ant" aria-label="Ilustração anterior">${ic('esq')}</button><button class="redondo nav-g prox" id="g-prox" aria-label="Próxima ilustração">${ic('dir')}</button><span class="contador">${S.foto+1} / 3</span>`;
+    <button class="redondo nav-g ant" id="g-ant" aria-label="Foto anterior">${ic('esq')}</button><button class="redondo nav-g prox" id="g-prox" aria-label="Próxima foto">${ic('dir')}</button><span class="contador">${S.foto+1} / 3</span><span class="credito">Foto ilustrativa · ${creditoHTML(fotoDe(p,S.foto))}</span>`;
   const specs=p.tipo==='TERRENO'?[['area',nfmt(p.area_m2),'m²'],['pin',bairroNome(p.id_bairro),'bairro']]
     :[['area',nfmt(p.area_m2),'m²'],['cama',p.quartos||'—',p.quartos===1?'quarto':'quartos'],['banho',p.banheiros||'—',p.banheiros===1?'banheiro':'banheiros'],['carro',p.vagas||'—',p.vagas===1?'vaga':'vagas']];
   const m2txt=ref.classe==='na'?`<b>${brl(ref.m2)}/m²</b>. A média de Joinville vale para imóveis residenciais; para ${TIPOS[p.tipo].toLowerCase()} use a comparação com anúncios parecidos.`
@@ -1090,7 +1123,7 @@ function abreDet(p){
     ${ex.length?`<div class="extras">${ex.map(e=>`<span>${esc(e)}</span>`).join('')}</div>`:''}
     ${p.descricao?`<p style="margin:0">${esc(p.descricao)}</p>`:''}
     <div class="resumo"><h3>Distância em linha reta até o mais próximo</h3><div class="nums">${CATS.map(c=>{ const o=ar.find(x=>x.cat===c.k); return `<div><b>${o?metros(o.d):'—'}</b><span>${c.sing.toLowerCase()}</span></div>`; }).join('')}</div></div>
-    <div class="sec"><h3>Referências de Joinville por perto</h3><ul class="perto">${ar.map(o=>`<li style="--c:${o.c.c}"><i>${ic(o.c.k)}</i><span>${o.nome}<small>${o.c.um}, ${o.b}</small></span><b>${tempo(o.d)}</b></li>`).join('')}</ul></div>
+    <div class="sec"><h3>Referências de Joinville por perto</h3><ul class="perto">${ar.map(o=>{ const fp=fotoPoi(o); return `<li style="--c:${o.c.c}">${fp?`<img class="perto-foto" src="fotos/${fp.f}" alt="${fp.real?esc(o.nome):'Foto ilustrativa'}" loading="lazy">`:`<i>${ic(o.c.k)}</i>`}<span>${o.nome}<small>${o.c.um}, ${o.b}</small></span><b>${tempo(o.d)}</b></li>`; }).join('')}</ul><details class="creditos"><summary>Créditos das fotos</summary><ul><li>Imóvel (foto ilustrativa): ${creditoHTML(fotoDe(p,S.foto))}</li>${ar.map(o=>{ const fp=fotoPoi(o); return fp?`<li>${esc(o.nome)}${fp.real?'':' (foto ilustrativa)'}: ${creditoHTML(fp)}</li>`:''; }).join('')}</ul><p>Fotos do ${CC} sob as licenças indicadas. Imóveis e corretores são fictícios.</p></details></div>
     <div class="corretor"><div class="av">${iniciais(cor.nome||'?')}</div><div><b>${esc(cor.nome)}</b><span>Corretor(a) responsável · CRECI-SC ${esc(cor.creci||'—')}</span></div></div>`;
   let pe;
   if(donoCorretor) pe=`<a class="btn sec" href="#minha-area">${ic('doc')}Ver propostas e visitas</a><button class="btn sec" id="b-sim">${ic('calc')}Simular</button>`;
